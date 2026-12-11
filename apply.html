@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Star Rays Outsourcing — Job Seekers Form</title>
-<meta name="description" content="Apply to work with Star Rays Outsourcing." />
+<title>Star Rays Outsourcing — Request Staff</title>
+<meta name="description" content="Request staff from Star Rays Outsourcing. Fill one form, no back-and-forth." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -22,33 +22,55 @@
   main{max-width:620px;margin:0 auto;padding:28px 18px 60px;}
   h1{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--emerald);margin:0 0 6px;}
   .intro{font-size:13.5px;color:#5c5c5c;line-height:1.5;margin:0 0 22px;}
+  .section-title{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--emerald);margin:26px 0 12px;padding-bottom:6px;border-bottom:1.5px solid var(--gold-soft);}
   .field{margin-bottom:18px;}
   .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
   .req{color:var(--rust);}
-  input,select,textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:9px;border:1.5px solid var(--line);font-family:'Work Sans',sans-serif;font-size:15px;color:var(--charcoal);background:#fff;outline:none;}
+  input,select,textarea{width:100%;padding:12px 14px;border-radius:9px;border:1.5px solid var(--line);font-family:'Work Sans',sans-serif;font-size:15px;color:var(--charcoal);background:#fff;outline:none;}
   textarea{resize:vertical;}
   .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
   .chip{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--charcoal);font-family:'Work Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;}
   .chip.active{background:var(--emerald);border-color:var(--emerald);color:var(--cream);}
-  .notice{background:var(--gold-soft);color:var(--emerald-deep);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:18px;}
-  .notice b{display:block;margin-bottom:3px;}
+  .price-note{background:var(--gold-soft);color:var(--emerald-deep);border-radius:10px;padding:11px 14px;font-size:13px;font-weight:600;margin-bottom:18px;display:none;}
+  .price-note.show{display:block;}
+  .notice{background:var(--gold-soft);color:var(--emerald-deep);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55;margin-bottom:18px;}
+  .notice b{display:block;margin-bottom:3px;font-size:13px;}
+  .guide-hint{font-size:12px;color:#8a8a8a;margin:0 0 8px;}
+  .guide-note{font-size:12px;color:#5c5c5c;line-height:1.5;margin:2px 0 18px;}
+  .band{background:#fff;border:1.5px solid var(--gold);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .band summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;}
+  .band summary::-webkit-details-marker{display:none;}
+  .band-title{font-weight:700;font-size:14px;color:var(--emerald);}
+  .band-title small{display:block;font-weight:500;font-size:11.5px;color:#7a7a7a;margin-top:2px;}
+  .band-salary{font-weight:700;font-size:13px;color:#8A6B1E;text-align:right;}
+  .band-salary small{display:block;font-weight:500;font-size:11px;color:#7a7a7a;}
+  .band ul{margin:0;padding:0 16px 14px 32px;font-size:12.5px;color:#5c5c5c;line-height:1.6;}
+  .plan-card{background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:18px;display:none;}
+  .plan-card.show{display:block;}
+  .plan-title{font-weight:700;font-size:15px;color:var(--emerald);}
+  .plan-badge{display:inline-block;background:var(--gold-soft);color:var(--emerald-deep);font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin:6px 0 8px;}
+  .plan-card ul{list-style:none;margin:6px 0 10px;padding:0;font-size:13px;line-height:1.7;}
+  .plan-card li:before{content:"\2713\00a0\00a0";color:var(--emerald);font-weight:700;}
+  .plan-desc p{font-size:12.5px;color:#5c5c5c;line-height:1.6;margin:0 0 8px;}
   .checkbox-field{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #E7DFCF;border-radius:10px;padding:13px 14px;margin-bottom:18px;}
   .checkbox-field input{width:auto;margin-top:2px;flex-shrink:0;}
   .checkbox-field label{font-size:13px;color:#5c5c5c;line-height:1.5;font-weight:500;}
   .two-col{display:flex;gap:12px;}
-  .two-col > div{flex:1;}
+  .two-col > div{flex:1;min-width:0;}
   .error-box{background:#FBEAE6;color:var(--rust);padding:11px 14px;border-radius:9px;font-size:13.5px;margin-bottom:16px;font-weight:600;display:none;}
   .error-box.show{display:block;}
   button[type=submit]{width:100%;background:var(--emerald);color:var(--cream);border:none;border-radius:10px;padding:15px 22px;font-family:'Work Sans',sans-serif;font-weight:700;font-size:15.5px;cursor:pointer;}
   button[type=submit]:disabled{opacity:0.6;cursor:not-allowed;}
+  .assurance{display:flex;gap:10px;align-items:flex-start;margin-top:20px;background:#fff;border:1px solid #E7DFCF;border-radius:12px;padding:14px;font-size:12.5px;color:#5c5c5c;line-height:1.5;}
   .hidden-section{display:none;}
   .hidden-section.show{display:block;}
-  #confirmation{display:none;text-align:center;padding:40px 10px;}
+  #confirmation{display:none;text-align:center;padding:50px 10px;}
   #confirmation.show{display:block;}
   .check-circle{width:62px;height:62px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--cream);font-size:28px;}
   #confirmation h2{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--emerald);margin-bottom:10px;}
-  #confirmation p{font-size:14.5px;color:#5c5c5c;line-height:1.6;max-width:400px;margin:0 auto 22px;}
-  .whatsapp-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:14px 24px;font-family:'Work Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;}
+  #confirmation p{font-size:14.5px;color:#5c5c5c;line-height:1.6;max-width:380px;margin:0 auto 18px;}
+  .ref{font-size:13px;color:#5c5c5c;margin-bottom:24px;}
+  .ghost-btn{background:transparent;color:var(--emerald);border:1.5px solid var(--emerald);border-radius:10px;padding:11px 20px;font-family:'Work Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -57,253 +79,181 @@
   <div class="seal"><div class="seal-inner">SR</div></div>
   <div>
     <div class="brand-name">Star Rays Outsourcing</div>
-    <div class="brand-sub">Job Seekers Form</div>
+    <div class="brand-sub">Request Staff</div>
   </div>
 </header>
 
 <main>
-  <form id="applyForm">
-    <h1>Apply to work with us</h1>
-    <p class="intro">Fill this in once — our team will reach out after reviewing your application.</p>
-
-    <div class="notice">
-      <b>📷 Photo required</b>
-      Please send a clear, unedited, filter-free photo of yourself on WhatsApp right after submitting this form. Applications with filtered or edited photos will be rejected during review.
-    </div>
+  <form id="requestForm">
+    <h1>Tell us what you need</h1>
+    <p class="intro">Fill this in once — our rep will contact you shortly after you submit.</p>
 
     <div class="field">
-      <label>Full name <span class="req">*</span></label>
-      <input type="text" name="fullName" placeholder="e.g. Amaka Johnson" required />
-    </div>
-
-    <div class="two-col">
-      <div class="field">
-        <label>Age <span class="req">*</span></label>
-        <input type="number" name="age" min="16" placeholder="e.g. 28" required />
-      </div>
-      <div class="field">
-        <label>Phone number <span class="req">*</span></label>
-        <input type="tel" name="phone" placeholder="0803 000 0000" required />
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Current residential address <span class="req">*</span></label>
-      <input type="text" name="address" placeholder="e.g. 5 Ajayi Street, Ikeja, Lagos" required />
-    </div>
-
-    <div class="field">
-      <label>Qualification <span class="req">*</span></label>
-      <input type="text" name="qualification" placeholder="e.g. SSCE, OND, HND, BSc" required />
-    </div>
-
-    <div class="field">
-      <label>What kind of job are you looking for? <span class="req">*</span></label>
-      <div class="chip-row" data-group="jobType">
-        <button type="button" class="chip" data-value="House Help – Live-in">House Help – Live-in</button>
-        <button type="button" class="chip" data-value="House Help – Live-out">House Help – Live-out</button>
-        <button type="button" class="chip" data-value="Nanny – Live-in">Nanny – Live-in</button>
-        <button type="button" class="chip" data-value="Nanny – Live-out">Nanny – Live-out</button>
-        <button type="button" class="chip" data-value="Administrative Position">Administrative Position</button>
+      <label>Type of staff needed <span class="req">*</span></label>
+      <div class="chip-row" data-group="staffType">
+        <button type="button" class="chip" data-value="Domestic Staff">Domestic Staff</button>
+        <button type="button" class="chip" data-value="Administrative / Office Staff">Administrative / Office Staff</button>
         <button type="button" class="chip" data-value="Other">Other</button>
       </div>
     </div>
 
-    <div class="two-col">
-      <div class="field">
-        <label>Years of experience</label>
-        <input type="text" name="experience" placeholder="e.g. 3 years" />
-      </div>
-      <div class="field">
-        <label>Expected salary</label>
-        <input type="text" name="expectedSalary" placeholder="e.g. ₦90,000/month" />
+    <div id="domesticRoleField" class="field hidden-section">
+      <label>Which domestic role do you need? <span class="req">*</span></label>
+      <div class="chip-row" data-group="domesticRole">
+        <button type="button" class="chip" data-value="House Help">House Help</button>
+        <button type="button" class="chip" data-value="Nanny">Nanny</button>
       </div>
     </div>
 
-    <!-- Domestic-only fields -->
+    <div class="section-title">Your details</div>
+
+    <div class="field">
+      <label>Your full name <span class="req">*</span></label>
+      <input type="text" name="fullName" placeholder="e.g. Amaka Johnson" required />
+    </div>
+
+    <div class="field">
+      <label>Phone number <span class="req">*</span></label>
+      <input type="tel" name="phone" placeholder="e.g. 0803 000 0000" required />
+    </div>
+
+    <div class="field">
+      <label>Email (optional)</label>
+      <input type="email" name="email" placeholder="you@email.com" />
+    </div>
+
+    <div class="field">
+      <label>State of origin</label>
+      <input type="text" name="stateOfOrigin" placeholder="e.g. Anambra" />
+    </div>
+
+    <div class="field">
+      <label>Residential area / location <span class="req">*</span></label>
+      <input type="text" name="location" placeholder="e.g. Lekki, Lagos" required />
+    </div>
+
+    <div class="field">
+      <label>Residential address</label>
+      <input type="text" name="residentialAddress" placeholder="e.g. 5 Admiralty Way, Lekki Phase 1" />
+    </div>
+
+    <div id="domesticContact" class="hidden-section">
+      <div class="field">
+        <label>Preferred method(s) of contact (select all that apply)</label>
+        <div class="chip-row" data-group="contactMethod" data-multi="true">
+          <button type="button" class="chip" data-value="Phone Call">Phone Call</button>
+          <button type="button" class="chip" data-value="WhatsApp">WhatsApp</button>
+          <button type="button" class="chip" data-value="Email">Email</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label>Number needed</label>
+        <input type="number" name="numStaff" min="1" placeholder="1" />
+      </div>
+      <div class="field">
+        <label>Preferred start date</label>
+        <input type="date" name="startDate" />
+      </div>
+    </div>
+
+    <!-- ========== Domestic (House Help / Nanny) ========== -->
     <div id="domesticFields" class="hidden-section">
-      <div class="field">
-        <label>Tribe</label>
-        <input type="text" name="tribe" placeholder="e.g. Yoruba, Igbo, Hausa" />
-      </div>
 
+      <div class="section-title">Work arrangement &amp; salary guide</div>
       <div class="field">
-        <label>Religion</label>
-        <input type="text" name="religion" placeholder="e.g. Christianity, Islam" />
-      </div>
-
-      <div class="field">
-        <label>Marital status</label>
-        <div class="chip-row" data-group="maritalStatus">
-          <button type="button" class="chip" data-value="Single">Single</button>
-          <button type="button" class="chip" data-value="Married">Married</button>
-          <button type="button" class="chip" data-value="Divorced">Divorced</button>
-          <button type="button" class="chip" data-value="Widowed">Widowed</button>
+        <label>Live-in or live-out?</label>
+        <div class="chip-row" data-group="arrangement">
+          <button type="button" class="chip" data-value="Live-in">Live-in</button>
+          <button type="button" class="chip" data-value="Live-out">Live-out</button>
+          <button type="button" class="chip" data-value="Either">Either</button>
         </div>
       </div>
 
-      <div class="field">
-        <label>Number of children</label>
-        <input type="text" name="numChildren" placeholder="e.g. 2, or None" />
+      <div id="bandsBox" class="hidden-section"></div>
+
+      <div id="nannyPackageField" class="field hidden-section">
+        <label>Preferred package (optional)</label>
+        <div class="chip-row" data-group="nannyPackage">
+          <button type="button" class="chip" data-value="Basic Nanny (1–2 children)">Basic Nanny (1–2 children)</button>
+          <button type="button" class="chip" data-value="Full-Time Nanny">Full-Time Nanny</button>
+        </div>
       </div>
 
       <div class="two-col">
         <div class="field">
-          <label>Next of kin — name</label>
-          <input type="text" name="nokName" placeholder="Full name" />
+          <label>Working days</label>
+          <input type="text" name="workDays" placeholder="e.g. Monday – Saturday" />
+        </div>
+        <div class="field" id="workHoursField">
+          <label>Working hours</label>
+          <input type="text" name="workTime" placeholder="e.g. 7am – 7pm" />
+        </div>
+      </div>
+
+      <div id="liveOutTimes" class="hidden-section">
+        <div class="two-col">
+          <div class="field">
+            <label>Daily resumption time (live-out)</label>
+            <input type="time" name="resumeTime" />
+          </div>
+          <div class="field">
+            <label>Daily closing time (live-out)</label>
+            <input type="time" name="closeTime" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Family &amp; household</div>
+      <div class="two-col">
+        <div class="field">
+          <label>Number of adults in the household</label>
+          <input type="number" name="adultsCount" min="0" inputmode="numeric" placeholder="e.g. 2" />
         </div>
         <div class="field">
-          <label>Next of kin — phone</label>
-          <input type="tel" name="nokPhone" placeholder="0803 000 0000" />
+          <label>Number of children</label>
+          <input type="number" name="childrenCount" min="0" inputmode="numeric" placeholder="e.g. 2" />
+        </div>
+      </div>
+
+      <div id="nannyOnly" class="hidden-section">
+        <div class="field">
+          <label>Age(s) of child(ren)</label>
+          <input type="text" name="childAges" placeholder="e.g. 3 years and 8 months" />
+        </div>
+        <div class="field">
+          <label>Do the children attend school?</label>
+          <div class="chip-row" data-group="schoolAttend">
+            <button type="button" class="chip" data-value="Yes">Yes</button>
+            <button type="button" class="chip" data-value="No">No</button>
+          </div>
+        </div>
+        <div id="schoolSchedule" class="field hidden-section">
+          <label>School schedule</label>
+          <input type="text" name="schoolSchedule" placeholder="e.g. Mon–Fri, 8am – 3pm" />
         </div>
       </div>
 
       <div class="field">
-        <label>Name and address of last employer</label>
-        <input type="text" name="lastEmployerDomestic" placeholder="e.g. Mrs. Bello, 10 Admiralty Way, Lekki" />
+        <label>Medical conditions / special care needs (if none, write N/A)</label>
+        <input type="text" name="specialNeeds" placeholder="e.g. N/A" />
       </div>
 
-      <div id="liveInFields" class="hidden-section">
-        <div class="field">
-          <label>Any allergies or known health conditions? (e.g. ulcer, etc.)</label>
-          <input type="text" name="healthConditions" placeholder="e.g. None, or describe briefly" />
+      <div id="houseTypeFieldDomestic" class="field hidden-section">
+        <label>House type (for live-in)</label>
+        <div class="chip-row" data-group="houseTypeDomestic">
+          <button type="button" class="chip" data-value="Flat">Flat</button>
+          <button type="button" class="chip" data-value="Bungalow">Bungalow</button>
+          <button type="button" class="chip" data-value="Duplex">Duplex</button>
+          <button type="button" class="chip" data-value="Terrace">Terrace</button>
+          <button type="button" class="chip" data-value="Other">Other</button>
         </div>
       </div>
-    </div>
 
-    <!-- Admin / Other fields -->
-    <div id="adminFields" class="hidden-section">
-      <div class="field">
-        <label>Last place of work</label>
-        <input type="text" name="lastPlaceOfWork" placeholder="e.g. Company name" />
-      </div>
-    </div>
+      <div class="section-title">Duties (select all that apply)</div>
 
-    <div class="checkbox-field">
-      <input type="checkbox" id="photoConfirm" name="photoConfirm" required />
-      <label for="photoConfirm">I confirm I will send a clear, unedited, filter-free photo of myself via WhatsApp right after submitting this form.</label>
-    </div>
-
-    <div id="errorBox" class="error-box"></div>
-
-    <button type="submit" id="submitBtn">Submit Application</button>
-  </form>
-
-  <div id="confirmation">
-    <div class="check-circle">✓</div>
-    <h2>Thank you.</h2>
-    <p>Your application has been received. One last step — please send us your photo on WhatsApp so we can complete your application.</p>
-    <a id="whatsappBtn" class="whatsapp-btn" href="#" target="_blank">📷 Send Photo on WhatsApp</a>
-  </div>
-</main>
-
-<script>
-const FORM_ENDPOINT = "https://formspree.io/f/xljgzkrq";
-const WHATSAPP_NUMBER = "2347032368163";
-const DOMESTIC_TYPES = ["House Help – Live-in", "House Help – Live-out", "Nanny – Live-in", "Nanny – Live-out"];
-const LIVE_IN_TYPES = ["House Help – Live-in", "Nanny – Live-in"];
-
-const state = { jobType: "", maritalStatus: "" };
-
-document.querySelectorAll(".chip-row").forEach(row => {
-  const group = row.dataset.group;
-  row.querySelectorAll(".chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      row.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
-      state[group] = chip.dataset.value;
-      render();
-    });
-  });
-});
-
-function render() {
-  const domesticFields = document.getElementById("domesticFields");
-  const adminFields = document.getElementById("adminFields");
-  const liveInFields = document.getElementById("liveInFields");
-
-  domesticFields.classList.toggle("show", DOMESTIC_TYPES.includes(state.jobType));
-  adminFields.classList.toggle("show", state.jobType === "Administrative Position" || state.jobType === "Other");
-  liveInFields.classList.toggle("show", LIVE_IN_TYPES.includes(state.jobType));
-}
-
-const form = document.getElementById("applyForm");
-const errorBox = document.getElementById("errorBox");
-const submitBtn = document.getElementById("submitBtn");
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  errorBox.classList.remove("show");
-
-  const fd = new FormData(form);
-  const fullName = fd.get("fullName")?.trim();
-  const phone = fd.get("phone")?.trim();
-  const age = fd.get("age");
-  const address = fd.get("address")?.trim();
-  const qualification = fd.get("qualification")?.trim();
-  const photoConfirmed = fd.get("photoConfirm");
-
-  if (!fullName || !phone || !age || !address || !qualification || !state.jobType) {
-    errorBox.textContent = "Please fill in all required fields, including the type of job you're looking for.";
-    errorBox.classList.add("show");
-    return;
-  }
-  if (!photoConfirmed) {
-    errorBox.textContent = "Please confirm you'll send a photo via WhatsApp before submitting.";
-    errorBox.classList.add("show");
-    return;
-  }
-
-  const payload = {
-    "Full name": fullName,
-    "Age": age,
-    "Phone": phone,
-    "Residential address": address,
-    "Qualification": qualification,
-    "Job type seeking": state.jobType,
-    "Years of experience": fd.get("experience") || "",
-    "Expected salary": fd.get("expectedSalary") || "",
-    "Tribe": fd.get("tribe") || "",
-    "Religion": fd.get("religion") || "",
-    "Marital status": state.maritalStatus || "",
-    "Number of children": fd.get("numChildren") || "",
-    "Next of kin name": fd.get("nokName") || "",
-    "Next of kin phone": fd.get("nokPhone") || "",
-    "Last employer (name & address)": fd.get("lastEmployerDomestic") || "",
-    "Health conditions / allergies": fd.get("healthConditions") || "",
-    "Last place of work": fd.get("lastPlaceOfWork") || "",
-    "_subject": "New job application: " + state.jobType + " — " + fullName
-  };
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting…";
-
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) {
-      const hr = new Date().getHours(); const greeting = hr < 12 ? "Good morning ma/sir" : hr < 17 ? "Good afternoon ma/sir" : "Good evening ma/sir";
-      const waText = encodeURIComponent(
-        greeting + ", I just submitted my job application (" + state.jobType + ") as " + fullName + ". Here's my photo:"
-      );
-      document.getElementById("whatsappBtn").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + waText;
-      form.style.display = "none";
-      document.getElementById("confirmation").classList.add("show");
-    } else {
-      throw new Error("Submission failed");
-    }
-  } catch (err) {
-    errorBox.textContent = "Something went wrong sending your application. Please try again, or contact us directly on WhatsApp.";
-    errorBox.classList.add("show");
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Submit Application";
-  }
-});
-</script>
-
-</body>
-</html>
+      <div id="dutiesNannyBox" class="field hidden-section">
+        <div class="chip-row" data-group="dutiesNanny" data-multi="true">
+          <button type="button" class="chip" data-value="Childcare supervision
