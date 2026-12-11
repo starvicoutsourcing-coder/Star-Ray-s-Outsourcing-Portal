@@ -137,6 +137,11 @@
       <input type="text" name="residentialAddress" placeholder="e.g. 5 Admiralty Way, Lekki Phase 1" />
     </div>
 
+    <div class="field">
+      <label>Office address (where you work)</label>
+      <input type="text" name="officeAddress" placeholder="e.g. 12 Adeola Odeku Street, Victoria Island" />
+    </div>
+
     <div id="domesticContact" class="hidden-section">
       <div class="field">
         <label>Preferred method(s) of contact (select all that apply)</label>
@@ -256,4 +261,128 @@
 
       <div id="dutiesNannyBox" class="field hidden-section">
         <div class="chip-row" data-group="dutiesNanny" data-multi="true">
-          <button type="button" class="chip" data-value="Childcare supervision
+          <button type="button" class="chip" data-value="Childcare supervision">Childcare supervision</button>
+          <button type="button" class="chip" data-value="Feeding">Feeding</button>
+          <button type="button" class="chip" data-value="Bathing and dressing">Bathing and dressing</button>
+          <button type="button" class="chip" data-value="School runs">School runs</button>
+          <button type="button" class="chip" data-value="Homework assistance">Homework assistance</button>
+          <button type="button" class="chip" data-value="Night care / overnight duties">Night care / overnight duties</button>
+          <button type="button" class="chip" data-value="Laundry">Laundry</button>
+          <button type="button" class="chip" data-value="Cooking">Cooking</button>
+          <button type="button" class="chip" data-value="Light cleaning">Light cleaning</button>
+          <button type="button" class="chip" data-value="Other (see below)">Other (specify below)</button>
+        </div>
+      </div>
+
+      <div id="dutiesHouseBox" class="field hidden-section">
+        <div class="chip-row" data-group="dutiesHouse" data-multi="true">
+          <button type="button" class="chip" data-value="General household cleaning">General household cleaning</button>
+          <button type="button" class="chip" data-value="Laundry and ironing">Laundry and ironing</button>
+          <button type="button" class="chip" data-value="Washing dishes">Washing dishes</button>
+          <button type="button" class="chip" data-value="Tidying and maintaining the home">Tidying and maintaining the home</button>
+          <button type="button" class="chip" data-value="General household assistance">General household assistance</button>
+          <button type="button" class="chip" data-value="Other (see below)">Other (specify below)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Other duties</label>
+        <input type="text" name="otherDuties" placeholder="Anything not listed above" />
+      </div>
+
+      <div class="section-title">Candidate preferences</div>
+
+      <div class="field">
+        <label>Preferred age range</label>
+        <div class="chip-row" data-group="ageRange">
+          <button type="button" class="chip" data-value="18–25">18–25</button>
+          <button type="button" class="chip" data-value="26–35">26–35</button>
+          <button type="button" class="chip" data-value="36–45">36–45</button>
+          <button type="button" class="chip" data-value="46+">46+</button>
+          <button type="button" class="chip" data-value="No preference">No preference</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Languages required / preferred</label>
+        <input type="text" name="languagePref" placeholder="e.g. English, Yoruba, Igbo, Hausa, Pidgin" />
+      </div>
+
+      <div class="field">
+        <label>Preferred tribe / ethnic background (optional)</label>
+        <input type="text" name="tribePref" placeholder="e.g. No preference" />
+      </div>
+
+      <div class="field">
+        <label>Religion preference (optional)</label>
+        <input type="text" name="religionPref" placeholder="e.g. No preference" />
+      </div>
+
+      <div class="field">
+        <label>Minimum years of experience</label>
+        <input type="text" name="minExperience" placeholder="e.g. 2 years" />
+      </div>
+
+      <div class="section-title">Salary &amp; benefits</div>
+
+      <div class="field">
+        <label>Proposed monthly salary (₦)</label>
+        <input type="text" name="proposedSalary" placeholder="e.g. ₦120,000" />
+      </div>
+
+      <div id="accommodationField" class="field hidden-section">
+        <label>Accommodation provided?</label>
+        <div class="chip-row" data-group="accommodationDomestic">
+          <button type="button" class="chip" data-value="Yes – by client">Yes – by client</button>
+          <button type="button" class="chip" data-value="No">No</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Other benefits</label>
+        <input type="text" name="otherBenefits" placeholder="e.g. feeding, transport allowance" />
+      </div>
+
+      <div class="notice">
+        <b>Days off</b>
+        Staff are entitled to 3 days off at the end of each month.
+      </div>
+    </div>
+
+    <!-- ========== Office staff ========== -->
+    <div id="officeFields" class="hidden-section">
+      <div class="section-title">Office staff details</div>
+      <div class="field">
+        <label>Work days and hours</label>
+        <input type="text" name="workHours" placeholder="e.g. Mon–Fri, 9am–5pm" />
+      </div>
+      <div class="field">
+        <label>Gender preference</label>
+        <div class="chip-row" data-group="genderPrefOffice">
+          <button type="button" class="chip" data-value="Male">Male</button>
+          <button type="button" class="chip" data-value="Female">Female</button>
+          <button type="button" class="chip" data-value="No preference">No preference</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tribe preference (optional)</label>
+        <input type="text" name="tribePrefOffice" placeholder="e.g. No preference" />
+      </div>
+      <div class="field">
+        <label>Religion preference (optional)</label>
+        <input type="text" name="religionPrefOffice" placeholder="e.g. No preference" />
+      </div>
+      <div class="field">
+        <label>Qualifications</label>
+        <input type="text" name="qualifications" placeholder="e.g. HND/BSc, 2+ years admin experience" />
+      </div>
+      <div class="field">
+        <label>Provision of accommodation</label>
+        <div class="chip-row" data-group="accommodationOffice">
+          <button type="button" class="chip" data-value="Yes">Yes</button>
+          <button type="button" class="chip" data-value="No">No</button>
+        </div>
+      </div>
+    </div>
+
+    <div
