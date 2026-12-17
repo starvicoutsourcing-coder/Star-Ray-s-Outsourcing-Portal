@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Star Rays Outsourcing — Request Staff</title>
 <meta name="description" content="Request staff from Star Rays Outsourcing. Fill one form, no back-and-forth." />
-<meta name="form-version" content="2026-12-16 sourcing-plan + cleaner + state-of-origin + office-address" />
+<meta name="form-version" content="2026-12-17 complete" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,29 +32,8 @@
   .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
   .chip{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--charcoal);font-family:'Work Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;}
   .chip.active{background:var(--emerald);border-color:var(--emerald);color:var(--cream);}
-  .price-note{background:var(--gold-soft);color:var(--emerald-deep);border-radius:10px;padding:11px 14px;font-size:13px;font-weight:600;margin-bottom:18px;display:none;}
-  .price-note.show{display:block;}
   .notice{background:var(--gold-soft);color:var(--emerald-deep);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55;margin-bottom:18px;}
   .notice b{display:block;margin-bottom:3px;font-size:13px;}
-  .guide-hint{font-size:12px;color:#8a8a8a;margin:0 0 8px;}
-  .guide-note{font-size:12px;color:#5c5c5c;line-height:1.5;margin:2px 0 18px;}
-  .band{background:#fff;border:1.5px solid var(--gold);border-radius:12px;margin-bottom:10px;overflow:hidden;}
-  .band summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;}
-  .band summary::-webkit-details-marker{display:none;}
-  .band-title{font-weight:700;font-size:14px;color:var(--emerald);}
-  .band-title small{display:block;font-weight:500;font-size:11.5px;color:#7a7a7a;margin-top:2px;}
-  .band-salary{font-weight:700;font-size:13px;color:#8A6B1E;text-align:right;}
-  .band-salary small{display:block;font-weight:500;font-size:11px;color:#7a7a7a;}
-  .band ul{margin:0;padding:0 16px 14px 32px;font-size:12.5px;color:#5c5c5c;line-height:1.6;}
-  .plan-card{background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:18px;display:none;}
-  .plan-card.show{display:block;}
-  .plan-title{font-weight:700;font-size:15px;color:var(--emerald);}
-  .plan-badge{display:inline-block;background:var(--gold-soft);color:var(--emerald-deep);font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin:6px 0 8px;}
-  .plan-card ul{list-style:none;margin:6px 0 10px;padding:0;font-size:13px;line-height:1.7;}
-  .plan-card li:before{content:"\2713\00a0\00a0";color:var(--emerald);font-weight:700;}
-  .plan-card li.no{color:#8E2F22;font-weight:600;}
-  .plan-card li.no:before{content:"\2717\00a0\00a0";color:#8E2F22;}
-  .plan-desc p{font-size:12.5px;color:#5c5c5c;line-height:1.6;margin:0 0 8px;}
   .checkbox-field{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #E7DFCF;border-radius:10px;padding:13px 14px;margin-bottom:18px;}
   .checkbox-field input{width:auto;margin-top:2px;flex-shrink:0;}
   .checkbox-field label{font-size:13px;color:#5c5c5c;line-height:1.5;font-weight:500;}
@@ -170,8 +149,7 @@
 
     <!-- ========== Domestic (House Help / Nanny / Cleaner) ========== -->
     <div id="domesticFields" class="hidden-section">
-
-      <div class="section-title">Work arrangement &amp; salary guide</div>
+      <div class="section-title">Work arrangement</div>
       <div class="field">
         <label>Live-in or live-out?</label>
         <div class="chip-row" data-group="arrangement">
@@ -180,8 +158,6 @@
           <button type="button" class="chip" data-value="Either">Either</button>
         </div>
       </div>
-
-      <div id="bandsBox" class="hidden-section"></div>
 
       <div id="nannyPackageField" class="field hidden-section">
         <label>Preferred package (optional)</label>
@@ -378,4 +354,51 @@
       </div>
       <div class="field">
         <label>Tribe preference (optional)</label>
-        <inp
+        <input type="text" name="tribePrefOffice" placeholder="e.g. No preference" />
+      </div>
+      <div class="field">
+        <label>Religion preference (optional)</label>
+        <input type="text" name="religionPrefOffice" placeholder="e.g. No preference" />
+      </div>
+      <div class="field">
+        <label>Qualifications</label>
+        <input type="text" name="qualifications" placeholder="e.g. HND/BSc, 2+ years admin experience" />
+      </div>
+      <div class="field">
+        <label>Provision of accommodation</label>
+        <div class="chip-row" data-group="accommodationOffice">
+          <button type="button" class="chip" data-value="Yes">Yes</button>
+          <button type="button" class="chip" data-value="No">No</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Other staff ========== -->
+    <div id="otherFields" class="hidden-section">
+      <div class="section-title">Role details</div>
+      <div class="field">
+        <label>Describe the staff you need <span class="req">*</span></label>
+        <textarea name="otherDetails" rows="4" placeholder="Role title, duties, schedule, salary range, and any requirements"></textarea>
+      </div>
+    </div>
+
+    <div class="checkbox-field">
+      <input type="checkbox" id="agreeTerms" />
+      <label for="agreeTerms">I confirm that the details provided are accurate and understand that placement terms apply before staff engagement.</label>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <button type="submit" id="submitBtn">Submit Request</button>
+
+    <div class="assurance">
+      <span>&#128274;</span>
+      <span>Your information is kept confidential and used only by Star Rays Outsourcing to process your staff request.</span>
+    </div>
+  </form>
+
+  <div id="confirmation">
+    <div class="check-circle">&#10003;</div>
+    <h2>Request received</h2>
+    <p>Thank you! Our team at Star Rays Outsourcing has received your details and will reach out shortly.</p>
+    <div
